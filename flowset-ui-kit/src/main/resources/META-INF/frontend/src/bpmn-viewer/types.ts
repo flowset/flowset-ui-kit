@@ -49,6 +49,8 @@ export enum ElementMarkerType {
     MODIFICATION_SOURCE_ACTIVITY = "modification-source-activity",
     MODIFICATION_TARGET_ACTIVITY = "modification-target-activity",
     PRIMARY_COLOR_ACTIVITY = "primary-color-activity",
+    CANDIDATE_ACTIVITY = "candidate-activity",
+    SOURCE_CANDIDATE_ACTIVITY = "source-candidate-activity",
 }
 
 /**

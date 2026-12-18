@@ -12,6 +12,7 @@ import {
     DecisionInstanceLinkOverlayParams,
     DecisionLinkOverlaysParams,
     DocumentationOverlayParams,
+    MigrationMappingBadgeData,
     IncidentOverlayData,
     NewActivityStatisticsOverlayData,
     OverlayData,
@@ -47,6 +48,7 @@ import {
     isDecisionTask
 } from "../utils/businessRuleTaskUtils";
 import {createVariableChangeOverlay} from "./createVariableChangeOverlay";
+import {createMigrationMappingBadgeOverlay} from "./createMigrationMappingBadgeOverlay";
 
 /**
  * OverlayManager class manages various overlays associated with BPMN diagram elements,
@@ -326,6 +328,30 @@ export class OverlayManager {
         this.overlays.add(data.elementId, OverlayType.VARIABLE_CHANGE, variableChangeOverlay);
     }
 
+
+    /**
+     * Replaces the migration mapping badges on the diagram with the provided ones.
+     *
+     * @param badges badges to show; an element can have several badges
+     */
+    public setMigrationMappingBadges(badges: MigrationMappingBadgeData[]) {
+        this.overlays.remove({type: OverlayType.MIGRATION_MAPPING_BADGE});
+
+        const badgeCountByElement = new Map<string, number>();
+        badges.forEach(badge => {
+            if (!this.elementRegistry.get(badge.elementId)) {
+                console.error('Element not found:', badge.elementId);
+                return;
+            }
+            const badgeIndex = badgeCountByElement.get(badge.elementId) ?? 0;
+            badgeCountByElement.set(badge.elementId, badgeIndex + 1);
+
+            const badgeOverlay = createMigrationMappingBadgeOverlay(badge);
+            // Badges of one element are placed in a row.
+            badgeOverlay.position.left = (badgeOverlay.position.left ?? 0) + badgeIndex * 22;
+            this.overlays.add(badge.elementId, OverlayType.MIGRATION_MAPPING_BADGE, badgeOverlay);
+        });
+    }
 
     /**
      * Removes an overlay with the specified type for the specified element.

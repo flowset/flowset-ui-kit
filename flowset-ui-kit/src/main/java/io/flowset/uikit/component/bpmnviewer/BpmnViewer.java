@@ -328,6 +328,16 @@ public class BpmnViewer extends Component implements HasElement, ApplicationCont
     }
 
     /**
+     * Registers a component listener for the {@link CanvasClickEvent}.
+     *
+     * @param listener a component listener for the {@link CanvasClickEvent}
+     * @return listener registration
+     */
+    public Registration addCanvasClickListener(ComponentEventListener<CanvasClickEvent> listener) {
+        return addListener(CanvasClickEvent.class, listener);
+    }
+
+    /**
      * Registers a component listener for the {@link CalledProcessOverlayClickEvent}.
      *
      * @param listener a component listener for the {@link CalledProcessOverlayClickEvent}
@@ -368,7 +378,9 @@ public class BpmnViewer extends Component implements HasElement, ApplicationCont
     }
 
     /**
-     * Loads a list of activities from the diagram shown in the viewer.
+     * Loads a list of activities from the diagram shown in the viewer. The activities go in the order they have
+     * on the diagram: from left to right, then from top to bottom. A boundary event follows the activity it is
+     * attached to and the content of a subprocess follows the subprocess.
      *
      * @return a completable feature to get a list of activities
      */

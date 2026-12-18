@@ -55,7 +55,19 @@ public enum ElementMarkerType implements EnumClass<String> {
     /**
      * Marks an activity to highlight it with the theme primary color.
      */
-    PRIMARY_COLOR_ACTIVITY("primary-color-activity"),;
+    PRIMARY_COLOR_ACTIVITY("primary-color-activity"),
+
+    /**
+     * Marks an activity that can be chosen for the currently selected one: the element gets a dashed outline
+     * of the modification target color ({@code --bpmn-modification-target-activity-stroke-color}).
+     */
+    CANDIDATE_ACTIVITY("candidate-activity"),
+
+    /**
+     * Marks an activity that can be chosen as a source: the element gets a dashed outline
+     * of the modification source color ({@code --bpmn-modification-source-activity-stroke-color}).
+     */
+    SOURCE_CANDIDATE_ACTIVITY("source-candidate-activity");
 
     private final String id;
 

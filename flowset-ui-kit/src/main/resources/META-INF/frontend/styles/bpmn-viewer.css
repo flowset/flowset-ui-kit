@@ -21,6 +21,8 @@
     --bpmn-modification-target-activity-bg-color: #f0e7fc;
     --bpmn-modification-source-hover-stroke-color: rgb(from var(--bpmn-modification-source-activity-stroke-color) r g b / 50%);
     --bpmn-modification-target-hover-stroke-color: rgb(from var(--bpmn-modification-target-activity-stroke-color) r g b / 50%);
+    --bpmn-migration-missing-activity-stroke-color: var(--lumo-error-color);
+    --bpmn-migration-picked-activity-stroke-color: var(--lumo-success-color);
     --bpmn-activity-hover-stroke-color: rgb(from var(--lumo-warning-color) r g b / 65%);
     --bpmn-activity-primary-stroke-color: var(--lumo-warning-color);
     --bpmn-incident-overlay-bg-color: hsl(1, 92%, 91%);
@@ -29,6 +31,17 @@
     --bpmn-navigation-overlay-background: var(--lumo-primary-color);
     --bpmn-send-message-overlay-background: transparent;
     --bpmn-send-message-overlay-fill: var(--lumo-primary-color);
+    --bpmn-element-badge-text-color: #fff;
+    --bpmn-element-badge-color-1: #1d6fb8;
+    --bpmn-element-badge-color-2: #b3412e;
+    --bpmn-element-badge-color-3: #2e7d32;
+    --bpmn-element-badge-color-4: #7b3fa0;
+    --bpmn-element-badge-color-5: #00758a;
+    --bpmn-element-badge-color-6: #b0338a;
+    --bpmn-element-badge-color-7: #8a5a00;
+    --bpmn-element-badge-color-8: #4b5bc4;
+    --bpmn-element-badge-color-9: #5e7a00;
+    --bpmn-element-badge-color-10: #5f6b7a;
     --bpmn-select-overlay-width: 3px;
     --bpmn-select-overlay-offset: 6px;
     --bpmn-select-overlay-border-radius: var(--lumo-border-radius-m);

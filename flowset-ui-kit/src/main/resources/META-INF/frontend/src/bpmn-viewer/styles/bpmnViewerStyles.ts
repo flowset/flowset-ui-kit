@@ -48,6 +48,23 @@ export const bpmnViewerStyles = css`
         filter: drop-shadow(0 0 var(--bpmn-running-activity-glow-size) var(--bpmn-running-activity-glow-color));
     }
 
+    .migration-not-migrated-activity > .djs-visual,
+    .migration-not-selectable-activity > .djs-visual {
+        filter: var(--bpmn-disabled-element-filter);
+    }
+
+    .migration-picked-activity:not(.djs-connection) .djs-visual {
+        outline: var(--bpmn-select-overlay-width) dashed var(--bpmn-migration-picked-activity-stroke-color) !important;
+        border-radius: var(--bpmn-select-overlay-border-radius);
+        outline-offset: var(--bpmn-select-overlay-offset);
+    }
+
+    .migration-missing-in-target-activity:not(.djs-connection) .djs-visual {
+        outline: var(--bpmn-select-overlay-width) dashed var(--bpmn-migration-missing-activity-stroke-color);
+        border-radius: var(--bpmn-select-overlay-border-radius);
+        outline-offset: var(--bpmn-select-overlay-offset);
+    }
+
     .modification-source-activity:not(.djs-connection) .djs-visual {
         outline: var(--bpmn-select-overlay-width) solid var(--bpmn-modification-source-activity-stroke-color) !important;
         border-radius: var(--bpmn-select-overlay-border-radius);
@@ -79,6 +96,118 @@ export const bpmnViewerStyles = css`
         outline: var(--bpmn-select-overlay-width) solid var(--bpmn-activity-primary-stroke-color) !important;
         border-radius: var(--bpmn-select-overlay-border-radius);
         outline-offset: var(--bpmn-select-overlay-offset);
+    }
+
+    .candidate-activity:not(.djs-connection) .djs-visual {
+        outline: var(--bpmn-select-overlay-width) dashed var(--bpmn-modification-target-activity-stroke-color) !important;
+        border-radius: var(--bpmn-select-overlay-border-radius);
+        outline-offset: var(--bpmn-select-overlay-offset);
+    }
+
+    .source-candidate-activity:not(.djs-connection) .djs-visual {
+        outline: var(--bpmn-select-overlay-width) dashed var(--bpmn-modification-source-activity-stroke-color) !important;
+        border-radius: var(--bpmn-select-overlay-border-radius);
+        outline-offset: var(--bpmn-select-overlay-offset);
+    }
+
+    .element-badge-overlay {
+        min-width: calc(var(--default-bpmn-element-overlay-size) + 2px);
+        height: calc(var(--default-bpmn-element-overlay-size) + 2px);
+        border-radius: 1em;
+        font-family: var(--lumo-font-family);
+        padding: 0 0.3em;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: var(--default-bpmn-element-overlay-size);
+        font-weight: 600;
+        font-size: var(--default-bpmn-element-overlay-font-size);
+        border: 1px solid var(--lumo-contrast-20pct);
+        background-color: var(--lumo-base-color);
+    }
+
+    .element-badge-primary {
+        color: var(--lumo-primary-contrast-color);
+        background-color: var(--lumo-primary-color);
+        border-color: var(--lumo-primary-color);
+    }
+
+    .element-badge-warning {
+        color: var(--lumo-warning-contrast-color);
+        background-color: var(--lumo-warning-color);
+        border-color: var(--lumo-warning-color);
+    }
+
+    /* a pill with the number and a wand, tinted with the pair color (an .element-badge-color-N class) */
+    .element-badge-proposed {
+        --element-badge-color: var(--lumo-primary-color);
+        gap: 0.2em;
+        padding: 0 0.4em;
+        color: var(--lumo-body-text-color);
+        background-color: color-mix(in srgb, var(--element-badge-color) 16%, var(--lumo-base-color));
+        border: 1.5px dashed var(--element-badge-color);
+    }
+
+    .element-badge-proposed .element-badge-icon {
+        width: 0.9em;
+        height: 0.9em;
+        flex-shrink: 0;
+        color: var(--element-badge-color);
+    }
+
+    /* a matched pair without running instances stays in the background */
+    .element-badge-contrast {
+        font-weight: 500;
+        color: var(--lumo-secondary-text-color);
+        background-color: var(--lumo-contrast-10pct);
+        border-color: transparent;
+    }
+
+    .element-badge-colored {
+        color: var(--bpmn-element-badge-text-color);
+        background-color: var(--element-badge-color);
+        border-color: var(--element-badge-color);
+    }
+
+    .element-badge-color-1 {
+        --element-badge-color: var(--bpmn-element-badge-color-1);
+    }
+
+    .element-badge-color-2 {
+        --element-badge-color: var(--bpmn-element-badge-color-2);
+    }
+
+    .element-badge-color-3 {
+        --element-badge-color: var(--bpmn-element-badge-color-3);
+    }
+
+    .element-badge-color-4 {
+        --element-badge-color: var(--bpmn-element-badge-color-4);
+    }
+
+    .element-badge-color-5 {
+        --element-badge-color: var(--bpmn-element-badge-color-5);
+    }
+
+    .element-badge-color-6 {
+        --element-badge-color: var(--bpmn-element-badge-color-6);
+    }
+
+    .element-badge-color-7 {
+        --element-badge-color: var(--bpmn-element-badge-color-7);
+    }
+
+    .element-badge-color-8 {
+        --element-badge-color: var(--bpmn-element-badge-color-8);
+    }
+
+    .element-badge-color-9 {
+        --element-badge-color: var(--bpmn-element-badge-color-9);
+    }
+
+    .element-badge-color-10 {
+        --element-badge-color: var(--bpmn-element-badge-color-10);
     }
 
     .activity-statistics-overlay {

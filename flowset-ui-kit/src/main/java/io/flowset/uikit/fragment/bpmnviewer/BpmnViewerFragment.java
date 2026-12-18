@@ -400,6 +400,20 @@ public class BpmnViewerFragment extends Fragment<Div> {
     }
 
     /**
+     * Adds a listener for clicks on the empty area of the diagram.
+     *
+     * @param listener the listener to add
+     * @return a registration for the listener, or {@code null} if the viewer is not initialized
+     */
+    @Nullable
+    public Registration addCanvasClickListener(ComponentEventListener<CanvasClickEvent> listener) {
+        if (bpmnViewer != null) {
+            return bpmnViewer.addCanvasClickListener(listener);
+        }
+        return null;
+    }
+
+    /**
      * Adds a listener for called process overlay click events.
      *
      * @param listener the listener to add

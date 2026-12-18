@@ -59,6 +59,12 @@ export class BpmnElementClickEvent extends Event {
     }
 }
 
+export class BpmnCanvasClickEvent extends Event {
+    public constructor() {
+        super("bpmn-canvas-clicked");
+    }
+}
+
 export class CalledProcessOverlayClickEvent extends Event {
     public elementId: string;
     public callActivity: JSON;

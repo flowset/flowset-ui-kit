@@ -19,6 +19,47 @@ export enum OverlayType {
     TRANSACTION_BOUNDARY = 'transaction-boundary',
     VARIABLE_CHANGE = 'variable-change',
     HIGHLIGHT = 'highlight',
+    MIGRATION_MAPPING_BADGE = 'migration-mapping-badge',
+}
+
+export enum MigrationMappingBadgeType {
+    PRIMARY = 'PRIMARY',
+    WARNING = 'WARNING',
+    PROPOSED = 'PROPOSED',
+    CONTRAST = 'CONTRAST'
+}
+
+export interface MigrationMappingBadgeData {
+    elementId: string;
+    text: string;
+    tooltipMessage?: string;
+    badgeType: MigrationMappingBadgeType;
+    colorNumber?: number;
+}
+
+export interface MigrationMappingBadgesCmd {
+    badges?: MigrationMappingBadgeData[];
+}
+
+/**
+ * How an activity takes part in the migration plan besides its mapping badge; the value in lower case with
+ * hyphens is a part of the CSS class of the element.
+ */
+export enum MigrationActivityMarkType {
+    NOT_MIGRATED = 'NOT_MIGRATED',
+    MISSING_IN_TARGET = 'MISSING_IN_TARGET',
+    NOT_SELECTABLE = 'NOT_SELECTABLE',
+    PICKED = 'PICKED'
+}
+
+export interface MigrationActivityMarkData {
+    elementId: string;
+    markType: MigrationActivityMarkType;
+    tooltipMessage?: string;
+}
+
+export interface MigrationActivityMarksCmd {
+    marks?: MigrationActivityMarkData[];
 }
 
 export interface VariableChangeOverlayCmd {

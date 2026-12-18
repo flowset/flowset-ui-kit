@@ -8,6 +8,7 @@ import ElementRegistry from "diagram-js/lib/core/ElementRegistry";
 import {Connection, Element, ElementLike, Shape} from "diagram-js/lib/model/Types";
 import BpmnViewer from "../bpm/js/BpmnViewer";
 import {ElementMarkerType} from "../types";
+import {MigrationActivityMarkData} from "../overlay/types";
 
 /** position of a finished activity pass in the process start order, used as a logical timestamp */
 type ActivityIndex = number;
@@ -28,6 +29,8 @@ export class MarkerManager {
 
     private elementRegistry: ElementRegistry;
     private canvas: Canvas;
+    /** the CSS class of the migration mark by element id */
+    private migrationMarks = new Map<string, string>();
 
     constructor(viewer: BpmnViewer) {
         this.elementRegistry = viewer.get<ElementRegistry>("elementRegistry");
@@ -54,6 +57,38 @@ export class MarkerManager {
         this.highlightElementLabels(elementId);
     }
 
+
+    /**
+     * Replaces the migration marks of the diagram elements with the specified ones. A mark is a CSS class of the
+     * element and a tooltip shown when the element is hovered.
+     *
+     * @param marks the marks to show; an empty list removes all marks
+     */
+    public setMigrationActivityMarks(marks: MigrationActivityMarkData[]) {
+        this.migrationMarks.forEach((className, elementId) => {
+            if (this.elementRegistry.get(elementId)) {
+                this.canvas.removeMarker(elementId, className);
+                this.elementRegistry.getGraphics(elementId)
+                    .querySelector(':scope > title.migration-mark-title')?.remove();
+            }
+        });
+        this.migrationMarks.clear();
+
+        marks.forEach((mark) => {
+            if (!this.elementRegistry.get(mark.elementId)) {
+                return;
+            }
+            const className = `migration-${mark.markType.toLowerCase().replace(/_/g, '-')}-activity`;
+            this.canvas.addMarker(mark.elementId, className);
+            this.migrationMarks.set(mark.elementId, className);
+            if (mark.tooltipMessage) {
+                const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+                title.classList.add('migration-mark-title');
+                title.textContent = mark.tooltipMessage;
+                this.elementRegistry.getGraphics(mark.elementId).appendChild(title);
+            }
+        });
+    }
 
     /**
      * Adds markers to all sequences flows that are passed between the specified finished and running activities.

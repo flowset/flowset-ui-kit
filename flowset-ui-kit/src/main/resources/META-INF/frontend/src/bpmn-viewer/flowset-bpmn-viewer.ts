@@ -23,6 +23,7 @@ import {
     ViewerMode
 } from "./types";
 import {
+    BpmnCanvasClickEvent,
     BpmnElementClickEvent,
     CalledProcessInstanceOverlayClickEvent,
     CalledProcessOverlayClickEvent,
@@ -49,6 +50,8 @@ import {
     DecisionInstanceLinkOverlayData,
     DecisionLinkOverlaysData,
     DocumentationOverlayData,
+    MigrationActivityMarksCmd,
+    MigrationMappingBadgesCmd,
     VariableChangeOverlayCmd,
     IncidentOverlayData,
     NewActivityStatisticsOverlayData,
@@ -60,6 +63,7 @@ import {BpmnElementDataExtractor} from "./element/BpmnElementDataExtractor";
 import {createContextMenuEventData} from "./contextmenu/createContextMenuEventData";
 import {getMultiInstanceType, isMultiInstanceSupported} from "./utils/multiInstanceTaskUtils";
 import {getActivityData} from "./utils/elementMetadataUtils";
+import {compareByDiagramPosition} from "./utils/elementOrderUtils";
 import {MarkerManager} from "./marker/MarkerManager";
 
 @customElement("flowset-bpmn-viewer")
@@ -215,6 +219,22 @@ class FlowsetBpmnViewer extends LitElement {
         });
     }
 
+    public setMigrationMappingBadges(cmdJson: string) {
+        const cmd: MigrationMappingBadgesCmd = JSON.parse(cmdJson) || {};
+
+        this.awaitRun(() => {
+            this.overlayManager.setMigrationMappingBadges(cmd.badges ?? []);
+        });
+    }
+
+    public setMigrationActivityMarks(cmdJson: string) {
+        const cmd: MigrationActivityMarksCmd = JSON.parse(cmdJson) || {};
+
+        this.awaitRun(() => {
+            this.markerManager.setMigrationActivityMarks(cmd.marks ?? []);
+        });
+    }
+
     public showCalledProcessOverlays(cmdJson: string) {
         const cmd: CalledProcessOverlaysData = JSON.parse(cmdJson);
 
@@ -294,19 +314,24 @@ class FlowsetBpmnViewer extends LitElement {
             return;
         }
 
+        // The canvas caches its size, which is outdated after a panel next to the diagram is opened or closed.
+        this.canvas.resized();
+        // Also opens the plane of a collapsed subprocess if the element is inside it.
+        this.canvas.scrollToElement(elementId, padding);
+
         const hasBounds = typeof element.width === 'number' && typeof element.height === 'number';
-        if (!hasBounds || this.canvas.zoom() >= COMFORTABLE_ZOOM) {
-            this.canvas.scrollToElement(elementId, padding);
+        if (!hasBounds) {
             return;
         }
 
+        const zoom = Math.max(this.canvas.zoom(), COMFORTABLE_ZOOM);
         const outer = this.canvas.viewbox().outer;
-        const vbWidth = outer.width / COMFORTABLE_ZOOM;
-        const vbHeight = outer.height / COMFORTABLE_ZOOM;
+        const vbWidth = outer.width / zoom;
+        const vbHeight = outer.height / zoom;
         const cy = element.y + element.height / 2;
 
         const vbX = direction === AutoZoomDirection.LEFT
-            ? element.x - LEFT_PADDING_PX / COMFORTABLE_ZOOM
+            ? element.x - LEFT_PADDING_PX / zoom
             : element.x + element.width / 2 - vbWidth / 2;
 
         this.canvas.viewbox({
@@ -458,6 +483,7 @@ class FlowsetBpmnViewer extends LitElement {
         const allElements = elementRegistry.filter((e: Element) => {
             return e.type && this.IGNORED_ACTIVITY_TYPES.indexOf(e.type) === -1;
         });
+        allElements.sort(compareByDiagramPosition);
 
         const activityList: ActivityData[] = allElements.map((e: Element) => {
             return getActivityData(e);
@@ -516,6 +542,11 @@ class FlowsetBpmnViewer extends LitElement {
         return isConfiguredActive && !isConfiguredDisabled && !ignoredByType;
     }
 
+    // the empty area of the diagram: the canvas itself or a pool
+    private isCanvasElement(element) {
+        return element === this.canvas.getRootElement() || element.type === 'bpmn:Participant';
+    }
+
     private addElementInteractionListeners(isElementActive: (element: any) => boolean) {
         this.eventBus.on('element.hover', (event: any) => {
             const elementActive = isElementActive(event.element);
@@ -543,6 +574,8 @@ class FlowsetBpmnViewer extends LitElement {
                 this.dispatchEvent(new BpmnElementClickEvent(event.element.id, event.element.type,
                     event.element.businessObject?.name, isMultiInstanceSupported(event.element),
                     getMultiInstanceType(event.element)));
+            } else if (this.isCanvasElement(event.element)) {
+                this.dispatchEvent(new BpmnCanvasClickEvent());
             }
         });
     }
